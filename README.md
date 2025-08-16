@@ -1,32 +1,65 @@
-# Desafio técnico
-Conforme avançamos no processo seletivo para a vaga de Pessoa Desenvolvedora Front-End Sênior (React), gostaríamos de convidá-lo(a) para realizar a próxima etapa: o desafio técnico.
+# Deal Tic Tac Toe
 
-Você terá 2 dias úteis para concluir esta etapa.
-O objetivo é avaliar sua senioridade, domínio em React, organização de código e clareza na documentação.
+Este projeto é uma implementação do clássico Jogo da Velha (Tic Tac Toe) utilizando React puro (JavaScript), com foco em boas práticas de organização, UX e separação de responsabilidades.
 
-A proposta é desenvolver um Jogo da Velha (Tic Tac Toe) com as seguintes funcionalidades:
+## Visão Geral
 
-**Requisitos obrigatórios:**
-- Utilizar React puro com JavaScript (sem TypeScript).
-- Criar pelo menos um hook customizado para gerenciamento de estado.
-- Implementar temporizador por jogada (5 segundos).
-- Criar área de pontuação com placar acumulado.
-- Incluir menu flutuante para personalização das cores do jogo.
-- Evitar bibliotecas externas (exceto para estilização).
-- Entregar o código em um repositório Git público com README bem estruturado (visão geral, estrutura, justificativas técnicas e instruções de execução).
+- **Temporizador por jogada:** Cada jogador tem 5 segundos para realizar sua jogada.
+- **Placar acumulado:** Exibe a pontuação de cada jogador e empates.
+- **Personalização de cores:** Menu flutuante permite escolher as cores dos jogadores.
+- **Interface responsiva:** Layout adaptável para diferentes tamanhos de tela.
+- **Código limpo e organizado:** Separação clara entre lógica, apresentação e contexto.
 
-**Diferenciais que serão considerados:**
+## Como rodar o projeto
 
-- Boas práticas de organização e coesão entre componentes.
-- UX aprimorado e atenção à acessibilidade.
-- Separação clara entre lógica e apresentação.
-- Estilização limpa e responsiva.
+1. **Clone o repositório:**
+    ```sh
+    git clone https://github.com/seu-usuario/deal-tic-tac-toe.git
+    cd deal-tic-tac-toe
+    ```
+1. **Instale as dependencias**
+    ```sh
+    yarn install
+    # ou
+    npm install
+    ```
+1. **Inicie o servidor de desenvolvimento:**
+    ```sh
+    yarn dev
+    # ou
+    npm run dev
+    ```
+1. **Acesse no navegador**
+    ```
+    http://localhost:5173
+    ```
 
-**Orientações para entrega:**
+## Biblioteca de Estilo Utilizada
+- Tailwind CSS: Utilizada para estilização rápida, responsiva e consistente dos componentes. A integração é feita via plugin @tailwindcss/vite.
 
-Por favor, responda a este e-mail com:
+## Arquitetura e Organização
+```
+src/
+  components/         # Componentes reutilizáveis e seções da interface
+    board/            # Componentes relacionados ao tabuleiro
+    color-select/     # Menu e seletor de cores
+    score-section/    # Placar e pontuação
+  constants/          # Constantes globais (cores, jogadores)
+  contexts/           # Contexto global para gerenciamento de estado
+  helpers/            # Funções utilitárias (lógica do jogo)
+  hooks/              # Hooks customizados (useGame, useCountdown)
+  App.jsx             # Composição principal da aplicação
+  main.jsx            # Ponto de entrada
+  index.css           # Importação do Tailwind CSS
+```
 
-1. Link do repositório no GitHub (público).
-1. README completo.
-1. (Opcional) Link para deploy da aplicação (Netlify, Vercel etc.).
-1. CPF — necessário exclusivamente para inclusão do seu perfil no sistema do cliente, conforme exigência para continuidade do processo seletivo. Seus dados serão tratados de forma confidencial e utilizados apenas para esta finalidade, em conformidade com a LGPD.
+Gerenciamento de Estado
+- Context API: Utilizada para armazenar e compartilhar as cores dos jogadores e o placar.
+- Hooks customizados:
+  - useGame: Gerencia o estado do tabuleiro, alternância de jogadores e lógica de vitória/empate.
+  - useCountdown: Controla o temporizador de cada jogada.
+
+Separação de Responsabilidades
+
+- Lógica isolada: Funções como computeBoard ficam fora dos componentes.
+- Componentes puros: Foco em componentes funcionais e reutilizáveis.
